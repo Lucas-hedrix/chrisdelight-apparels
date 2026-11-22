@@ -81,6 +81,7 @@ export default async function handler(req, res) {
         subCategory: r.subCategory || null,
         availableSizes: r.availableSizes ?? [],
         availableColors: r.availableColors ?? [],
+        storage: Array.isArray(r.storage) ? r.storage.map(String) : [],
         soldOut: !!r.soldOut,
         vendor: {
           id: entry.vendor.$id,

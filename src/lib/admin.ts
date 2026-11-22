@@ -19,6 +19,7 @@ export interface AdminProductData {
   image: string;
   availableSizes: string[];
   availableColors: string[];
+  storage?: string[];
   newArrivalExpiresAt?: string | null;
   soldOut?: boolean;
 }

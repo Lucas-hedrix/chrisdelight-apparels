@@ -90,6 +90,7 @@ export interface VendorProductInput {
   subCategory?: string;
   availableSizes: string[];
   availableColors?: string[];
+  storage?: string[];
   soldOut?: boolean;
 }
 
@@ -114,6 +115,7 @@ export async function createVendorProduct(vendorId: string, input: VendorProduct
       subCategory: input.subCategory ?? null,
       availableSizes: input.availableSizes,
       availableColors: input.availableColors ?? [],
+      storage: input.storage ?? [],
       soldOut: input.soldOut ?? false,
     },
     permissions: [
@@ -141,6 +143,7 @@ export async function updateVendorProduct(rowId: string, input: VendorProductInp
       subCategory: input.subCategory ?? null,
       availableSizes: input.availableSizes,
       availableColors: input.availableColors ?? [],
+      storage: input.storage ?? [],
       soldOut: input.soldOut ?? false,
     },
   });

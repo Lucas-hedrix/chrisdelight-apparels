@@ -7,6 +7,8 @@ import { useToast } from '../../context/ToastContext';
 
 const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'];
 
+const STORAGE_CHIPS = ['32GB', '64GB', '128GB', '256GB', '512GB', '1TB'];
+
 const BLANK = {
   name: '',
   price: '',
@@ -14,6 +16,7 @@ const BLANK = {
   subCategory: '',
   sizes: [] as string[],
   colors: '',
+  storage: [] as string[],
   image: '' as string,
   isNewArrival: false,
   newArrivalDuration: '7',
@@ -86,6 +89,7 @@ export default function ProductModal({
         subCategory: product.subCategory ?? '',
         sizes: known,
         colors: colors.join(', '),
+        storage: Array.isArray(product.storage) ? product.storage.map(String) : [],
         image: product.image ?? '',
         isNewArrival: isNew,
         newArrivalDuration: duration,
@@ -129,6 +133,20 @@ export default function ProductModal({
 
   const toggleExtraSize = (s: string) =>
     setExtraSizes((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
+
+  const toggleStorage = (s: string) =>
+    set(
+      'storage',
+      form.storage.includes(s) ? form.storage.filter((x) => x !== s) : [...form.storage, s]
+    );
+
+  // Storage is only relevant for gadget-type listings — keep the form clean
+  // for clothes, skincare, etc. Always show it when the product already has
+  // storage so legacy listings stay editable.
+  const isPhoneListing =
+    /gadget/i.test(form.category) ||
+    /phone|tablet/i.test(form.subCategory) ||
+    form.storage.length > 0;
 
   const allSizes = [...new Set([...ALL_SIZES, ...extraSizes])];
 
@@ -180,6 +198,7 @@ export default function ProductModal({
           .split(',')
           .map((c) => c.trim())
           .filter(Boolean),
+        storage: form.storage,
         newArrivalExpiresAt,
         soldOut: form.soldOut,
       });
@@ -377,6 +396,31 @@ export default function ProductModal({
                 })}
               </div>
             </Field>
+
+            {/* Storage */}
+            {isPhoneListing && (
+              <Field label="Storage">
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {STORAGE_CHIPS.map((s) => {
+                    const active = form.storage.includes(s);
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => toggleStorage(s)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-all ${
+                          active
+                            ? 'border-brand bg-brand/15 text-brand'
+                            : 'border-line bg-card text-muted hover:border-brand/40 hover:text-cream'
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    );
+                  })}
+                </div>
+              </Field>
+            )}
 
             {/* Colors */}
             <Field label="Available Colors">

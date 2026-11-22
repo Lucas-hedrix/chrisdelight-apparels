@@ -115,7 +115,7 @@ function CartContent({ headerAction }: { headerAction: () => void }) {
                         </button>
                       </div>
                       <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-muted">
-                        Size {item.size}
+                        {item.storage ? `Storage ${item.storage}` : `Size ${item.size}`}
                       </p>
                       <div className="mt-2 flex items-center justify-between">
                         <span className="font-display text-lg text-brand">

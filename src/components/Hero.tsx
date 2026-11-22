@@ -3,10 +3,11 @@ import { ArrowRight, Asterisk, Zap } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const MARQUEE_ITEMS = [
-  'FREE SHIPPING ON ORDERS OVER ₦200,000',
-  'NEW DROPS EVERY WEEK',
+  'List Your Product ',
+  'CHECK OUT THE AMAZING STUFF ON DISPLAY ',
   'PREMIUM TEXTILES & EVERYDAY ESSENTIALS',
-  'FABRICS, TEES & JOGGERS PRICED TO MOVE',
+  'SHOP WITH US TODAY',
+  'Joseph Is The Trending Vendor TODAY [40+ sales ]'
 ];
 
 export default function Hero() {
@@ -24,20 +25,18 @@ export default function Hero() {
           <div className="glow-circle pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full" />
           <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.25em] text-brand">
             <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-            New Drops · Everyday Essentials
+            Shop With us. Book A Space to Put your Business Out there 
           </p>
           <h1 className="mt-5 font-display text-5xl leading-[0.95] tracking-wide sm:text-6xl">
             CYBERNEXUS.
             <br />
-            <span className="text-brand">WEAR BOLD.</span>
+            <span className="text-brand">We Gat' You.</span>
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-[15px]">
-            Discover premium fabrics, clean everyday fits and wardrobe essentials sourced with
-            intention. From statement wrappers to heavyweight joggers, Cybernexus makes it easy to
-            own something special without overpaying.
+            Discover premium fabrics, clean everyday fits and more from vendors all-over Nigeria
           </p>
           <p className="mt-4 text-sm font-bold text-cream sm:text-base">
-            Shop essentials. Find something different. Wear bold.
+            The Nigerian Marketplace for Nigerian Small Vendors
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <motion.button
@@ -67,7 +66,7 @@ export default function Hero() {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand">
               <Zap className="h-3.5 w-3.5" />
-              Limited Stock
+              Hurry
             </span>
             <h2 className="mt-6 font-display text-3xl tracking-wide">LAST PIECES</h2>
             <p className="mt-2 font-display text-5xl leading-[0.95] text-cream">

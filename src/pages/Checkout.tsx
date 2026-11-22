@@ -145,7 +145,7 @@ function OrderSummary({
             <div className="min-w-0">
               <p className="truncate font-medium">{i.name}</p>
               <p className="text-xs text-muted">
-                Size {i.size} · ×{i.qty}
+                {i.storage ? `Storage ${i.storage}` : `Size ${i.size}`} · ×{i.qty}
               </p>
             </div>
             <span className="shrink-0 font-semibold">{fmt(i.price * i.qty, currency)}</span>
@@ -212,10 +212,11 @@ export default function Checkout() {
         userEmail: user!.email,
         userName: user!.name || '',
         items: JSON.stringify(
-          items.map(({ productId, name, size, qty, price }) => ({
+          items.map(({ productId, name, size, storage, qty, price }) => ({
             productId,
             name,
             size,
+            storage,
             qty,
             price,
           }))

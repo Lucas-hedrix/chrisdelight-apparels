@@ -18,16 +18,18 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
   const { has: inWishlist, toggle: toggleWishlist } = useWishlist();
   const saved = inWishlist(product.id);
   const sizes = product.availableSizes ?? ['One Size'];
+  const hasStorage = (product.storage?.length ?? 0) > 0;
   const [size, setSize] = useState(sizes[0]);
+  const [storage, setStorage] = useState(product.storage?.[0] ?? '');
   const [added, setAdded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = product.image && !imageFailed;
 
   const handleAdd = () => {
-    addItem(product, size);
+    addItem(product, size, hasStorage ? storage : undefined);
     push({
       title: 'Added to cart',
-      message: `${product.name} · Size ${size}`,
+      message: `${product.name}${hasStorage ? ` · ${storage}` : ` · Size ${size}`}`,
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 1200);
@@ -118,12 +120,12 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
         )}
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {sizes.map((s) => (
+          {(hasStorage ? product.storage! : sizes).map((s) => (
             <button
               key={s}
-              onClick={() => setSize(s)}
+              onClick={() => (hasStorage ? setStorage(s) : setSize(s))}
               className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
-                size === s
+                (hasStorage ? storage === s : size === s)
                   ? 'border-brand/60 bg-brand/15 text-brand'
                   : 'border-line text-muted hover:text-cream'
               }`}

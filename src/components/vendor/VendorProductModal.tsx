@@ -7,6 +7,8 @@ import type { VendorProduct } from '../../lib/vendors';
 
 const SIZE_CHIPS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'One Size'];
 
+const STORAGE_CHIPS = ['32GB', '64GB', '128GB', '256GB', '512GB', '1TB'];
+
 const inputCls =
   'w-full rounded-xl border border-line bg-ink px-4 py-2.5 text-sm text-cream ' +
   'placeholder:text-muted outline-none transition-colors focus:border-brand/50';
@@ -42,6 +44,7 @@ export default function VendorProductModal({
   const [description, setDescription] = useState('');
   const [sizes, setSizes] = useState<string[]>(['One Size']);
   const [customSize, setCustomSize] = useState('');
+  const [storage, setStorage] = useState<string[]>([]);
   const [colors, setColors] = useState('');
   const [soldOut, setSoldOut] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -85,6 +88,7 @@ export default function VendorProductModal({
       setSubCategory(product.subCategory ?? '');
       setDescription(product.description ?? '');
       setSizes(product.availableSizes.length ? product.availableSizes : ['One Size']);
+      setStorage(Array.isArray(product.storage) ? product.storage.map(String) : []);
       setColors(product.availableColors.join(', '));
       setImagePreview(product.image);
       setSoldOut(Boolean(product.soldOut));
@@ -95,6 +99,7 @@ export default function VendorProductModal({
       setSubCategory('');
       setDescription('');
       setSizes(['One Size']);
+      setStorage([]);
       setColors('');
       setImagePreview(null);
       setSoldOut(false);
@@ -123,6 +128,15 @@ export default function VendorProductModal({
     setSizes((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   }
 
+  function toggleStorage(s: string) {
+    setStorage((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
+  }
+
+  // Storage chips only make sense for gadget-type listings — hidden for
+  // clothes, skincare, etc. Always shown when the listing already has storage.
+  const isPhoneListing =
+    /gadget/i.test(category) || /phone|tablet/i.test(subCategory) || storage.length > 0;
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (name.trim().length < 2) return setError('Product name must be at least 2 characters.');
@@ -147,6 +161,7 @@ export default function VendorProductModal({
           .split(',')
           .map((c) => c.trim())
           .filter(Boolean),
+        storage,
         soldOut,
       });
       onClose();
@@ -284,6 +299,30 @@ export default function VendorProductModal({
                 <p className="mt-1.5 text-[11px] text-muted">No sizes selected — buyers will see "One Size".</p>
               )}
             </Field>
+
+            {isPhoneListing && (
+              <Field label="Storage">
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {STORAGE_CHIPS.map((s) => {
+                    const active = storage.includes(s);
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => toggleStorage(s)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-all ${
+                          active
+                            ? 'border-brand bg-brand/15 text-brand'
+                            : 'border-line bg-card text-muted hover:border-brand/40 hover:text-cream'
+                        }`}
+                      >
+                        {s}
+                      </button>
+                    );
+                  })}
+                </div>
+              </Field>
+            )}
 
             <Field label="Available Colors">
               <input className={inputCls} placeholder="e.g. Black, White" value={colors} onChange={(e) => setColors(e.target.value)} />

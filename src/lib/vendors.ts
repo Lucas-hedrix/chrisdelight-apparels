@@ -21,6 +21,7 @@ export interface VendorProduct {
   subCategory?: string;
   availableSizes: string[];
   availableColors: string[];
+  storage?: string[];
   soldOut?: boolean;
 }
 
@@ -93,6 +94,7 @@ export function toVendorProduct(row: any): VendorProduct {
     subCategory: row.subCategory || undefined,
     availableSizes: toStringArray(row.availableSizes),
     availableColors: toStringArray(row.availableColors),
+    storage: toStringArray(row.storage),
     soldOut: Boolean(row.soldOut),
   };
 }

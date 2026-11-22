@@ -13,6 +13,8 @@ export interface Product {
   image: string | null;
   availableSizes: string[];
   availableColors: string[];
+  // Storage variants (e.g. 64GB–1TB) for gadget-type listings; empty otherwise.
+  storage?: string[];
   brand?: string;
   rating?: number | null;
   featured?: boolean;
@@ -55,6 +57,7 @@ function normalize(doc: any): Product {
     image: doc.image || null,
     availableSizes: sizes.length ? sizes : ['One Size'],
     availableColors: toStringArray(doc.availableColors),
+    storage: toStringArray(doc.storage),
     brand: doc.brand || undefined,
     rating: doc.rating == null || doc.rating === '' ? null : Number(doc.rating),
     featured: Boolean(doc.featured),
@@ -93,6 +96,7 @@ function vendorToProduct(p: MarketVendorProduct): Product {
     image: p.image,
     availableSizes: p.availableSizes.length ? p.availableSizes : ['One Size'],
     availableColors: p.availableColors,
+    storage: p.storage ?? [],
     soldOut: p.soldOut ?? false,
     description: p.description,
     vendorId: p.vendor.id,

@@ -9,13 +9,15 @@ export interface CartItem {
   image: string | null;
   size: string;
   color: string;
+  // Storage variant for gadget-type listings ('' when the product has none).
+  storage: string;
   price: number;
   qty: number;
 }
 
 interface CartValue {
   items: CartItem[];
-  addItem: (product: Product, size: string) => void;
+  addItem: (product: Product, size: string, storage?: string) => void;
   removeItem: (key: string) => void;
   setQty: (key: string, qty: number) => void;
   clear: () => void;
@@ -59,8 +61,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items]);
 
-  const addItem = useCallback((product: Product, size: string) => {
-    const key = `${product.id}:${size}`;
+  const addItem = useCallback((product: Product, size: string, storage = '') => {
+    // Keep the no-storage key format identical to carts saved by older
+    // versions so existing localStorage carts still match by key.
+    const key = storage ? `${product.id}:${size}:${storage}` : `${product.id}:${size}`;
     const price = product.salePrice ?? product.price;
     setItems((prev) => {
       const existing = prev.find((i) => i.key === key);
@@ -77,6 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           image: product.image,
           size,
           color: product.availableColors[0] ?? '',
+          storage,
           price,
           qty: 1,
         },
