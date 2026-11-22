@@ -25,8 +25,10 @@ export default function Hero() {
           <div className="glow-circle pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full" />
           <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.25em] text-brand">
             <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-            Shop With us. Book A Space to Put your Business Out there 
-          </p>
+             Get Discovered 
+      </p>
+
+            
           <h1 className="mt-5 font-display text-5xl leading-[0.95] tracking-wide sm:text-6xl">
             CYBERNEXUS.
             <br />

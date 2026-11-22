@@ -161,16 +161,16 @@ export default function AdminVendors() {
           vendors={vendors}
           onManage={setManage}
           onStatus={(v, status) =>
-            guard(() => adminSetVendorStatus(v.vendorId, status), `${v.businessName} is now ${status}`)
+            void guard(() => adminSetVendorStatus(v.vendorId, status), `${v.businessName} is now ${status}`)()
           }
           onFeatureToggle={(v) => {
             const existing = (promotions ?? []).find(
               (p) => p.vendorId === v.vendorId && p.kind === 'vendor'
             );
-            return guard(
+            void guard(
               () => (existing ? adminUnfeature(existing.$id) : adminFeature(v.vendorId)),
               existing ? `${v.businessName} removed from featuring` : `${v.businessName} is now featured`
-            );
+            )();
           }}
         />
       )}
@@ -179,7 +179,10 @@ export default function AdminVendors() {
         <PaymentsTab
           payments={payments}
           onVerify={(p, decision) =>
-            guard(() => adminVerifyPayment(p.$id, decision), decision === 'verified' ? 'Payment verified — plan activated' : 'Payment rejected')
+            void guard(
+              () => adminVerifyPayment(p.$id, decision),
+              decision === 'verified' ? 'Payment verified — plan activated' : 'Payment rejected'
+            )()
           }
         />
       )}
@@ -188,7 +191,9 @@ export default function AdminVendors() {
         <CommissionsTab
           commissions={commissions}
           vendors={vendors}
-          onStatus={(c, status) => guard(() => adminSetCommissionStatus(c.$id, status), `Record marked ${status}`)}
+          onStatus={(c, status) =>
+            void guard(() => adminSetCommissionStatus(c.$id, status), `Record marked ${status}`)()
+          }
           reload={load}
         />
       )}
@@ -197,7 +202,7 @@ export default function AdminVendors() {
         <FeaturingTab
           promotions={promotions}
           vendors={vendors ?? []}
-          onRemove={(p) => guard(() => adminUnfeature(p.$id), 'Promotion removed')}
+          onRemove={(p) => void guard(() => adminUnfeature(p.$id), 'Promotion removed')()}
           reload={load}
         />
       )}

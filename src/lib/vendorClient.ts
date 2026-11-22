@@ -24,7 +24,22 @@ export async function apiFetch<T = unknown>(path: string, init: RequestInit = {}
   } catch {
     // not signed in
   }
-  const res = await fetch(`/api${path}`, { ...init, headers });
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, { ...init, headers });
+  } catch {
+    throw new ApiError(
+      0,
+      'Cannot reach the API. Locally run `npm run api` (port 8787) alongside Vite.'
+    );
+  }
+  // Vite proxy returns 502 when the local API server isn't running.
+  if (res.status === 502 || res.status === 504) {
+    throw new ApiError(
+      res.status,
+      'API proxy failed. Start the local API with `npm run api` then refresh.'
+    );
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(res.status, data.error ?? 'Something went wrong');
   return data as T;
