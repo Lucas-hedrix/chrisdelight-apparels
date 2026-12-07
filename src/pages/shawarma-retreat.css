@@ -1,0 +1,61 @@
+/* Scoped to the retreat ticket site. These rules do nothing on the store
+   unless html.retreat-root is present, and that class is removed on leave. */
+
+html.retreat-root,
+html.retreat-root body {
+  background: #fff8f3;
+  color: #1a120e;
+  color-scheme: light;
+  font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+}
+
+html.retreat-root ::selection {
+  background: #ff4d00;
+  color: #fff;
+}
+
+html.retreat-root::-webkit-scrollbar-thumb {
+  background: #e8cfc0;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.retreat-display {
+  font-family: Fredoka, Outfit, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.retreat-script {
+  font-family: Caveat, Georgia, cursive;
+}
+
+.retreat-brush {
+  background: linear-gradient(100deg, #ffbe0b 0%, #ff9f1c 55%, #ffbe0b 100%);
+  box-shadow: 0 10px 24px -14px rgba(255, 115, 0, 0.7);
+}
+
+.retreat-coming-soon {
+  background: linear-gradient(135deg, #ff4d00 0%, #ff6a1a 100%);
+  box-shadow: 0 16px 34px -14px rgba(255, 77, 0, 0.75);
+}
+
+.retreat details > summary {
+  list-style: none;
+}
+
+.retreat details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media print {
+  html.retreat-root .sr-no-print {
+    display: none !important;
+  }
+
+  html.retreat-root .sr-pass {
+    box-shadow: none !important;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

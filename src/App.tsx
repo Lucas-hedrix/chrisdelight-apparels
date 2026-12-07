@@ -20,6 +20,7 @@ import Checkout from './pages/Checkout';
 import Wishlist from './pages/Wishlist';
 import Auth from './pages/Auth';
 import AuthVerified from './pages/AuthVerified';
+import ShawarmaRetreat from './pages/ShawarmaRetreat';
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminOverview from './pages/admin/AdminOverview';
 import AdminProducts from './pages/admin/AdminProducts';
@@ -54,6 +55,7 @@ export default function App() {
                     </Route>
                     <Route path="/auth" element={<Auth />} />
                     <Route path="/auth/verified" element={<AuthVerified />} />
+                    <Route path="/shawarma-retreat" element={<ShawarmaRetreat />} />
                     <Route path="/login" element={<Navigate to="/auth" replace />} />
                     <Route path="/admin" element={<AdminLayout />}>
                       <Route index element={<AdminOverview />} />
@@ -74,9 +76,16 @@ export default function App() {
   );
 }
 
-// WhatsApp contact stays available everywhere except the admin panel and auth page.
+// Store contact widget. Hidden on admin, auth, and the retreat ticket site.
 function WhatsAppRoutes() {
   const { pathname } = useLocation();
-  if (pathname.startsWith('/admin') || pathname.startsWith('/auth') || pathname.startsWith('/login')) return null;
+  if (
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/auth') ||
+    pathname.startsWith('/login') ||
+    pathname.startsWith('/shawarma-retreat')
+  ) {
+    return null;
+  }
   return <WhatsAppBlob />;
 }
