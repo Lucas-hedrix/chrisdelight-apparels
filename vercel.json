@@ -10,6 +10,14 @@
       "destination": "/api"
     },
     {
+      "source": "/shawarma-retreat",
+      "destination": "/shawarma-retreat.html"
+    },
+    {
+      "source": "/shawarma-retreat/",
+      "destination": "/shawarma-retreat.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

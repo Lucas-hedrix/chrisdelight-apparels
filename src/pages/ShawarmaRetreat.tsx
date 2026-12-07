@@ -57,7 +57,7 @@ function useRetreatChrome() {
   useLayoutEffect(() => {
     const origin = window.location.origin;
     const url = `${origin}/shawarma-retreat`;
-    const image = `${origin}/shawarma-retreat/og.png`;
+    const image = `${origin}/shawarma-retreat/og.jpg`;
     const title = 'Shawarma Retreat ’26 — FBAMSSA Tickets';
     const description =
       'Faculty of Basic Medical Sciences (FBAMSSA, University of Jos) presents Shawarma Retreat ’26 with the Minister of Social Affairs. Tickets are ₦3,500 a seat.';
@@ -74,6 +74,9 @@ function useRetreatChrome() {
       ['property', 'og:description', description],
       ['property', 'og:url', url],
       ['property', 'og:image', image],
+      ['property', 'og:image:type', 'image/jpeg'],
+      ['property', 'og:image:width', '819'],
+      ['property', 'og:image:height', '1024'],
       ['name', 'twitter:title', title],
       ['name', 'twitter:description', description],
       ['name', 'twitter:image', image],
