@@ -6,7 +6,7 @@ import { fmt } from '../lib/format';
 import { isPaystackConfigured, loadPaystack, paystackPublicKey } from '../lib/payments';
 import './shawarma-retreat.css';
 
-const TICKET_PRICE = 3500;
+const TICKET_PRICE = 2500;
 const MAX_QTY = 10;
 const RECEIPT_KEY = 'shawarma-retreat.receipt';
 
@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: 'When and where is it happening?',
-    a: 'Date, time, and venue details are shared on the group by the Minister of Social Affairs and the FBAMSSA team.',
+    a: 'Date, time, and venue details are shared on the group by the Director of Socials and the FBAMSSA team.',
   },
 ];
 
@@ -104,9 +104,9 @@ function useRetreatChrome() {
     const prevCanonical = canonical?.getAttribute('href') ?? null;
     canonical?.setAttribute('href', url);
 
-    const icons = [
-      ...document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="apple-touch-icon"]'),
-    ];
+    const icons = Array.from(
+      document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="apple-touch-icon"]'),
+    );
     const prevIcons = icons.map((el) => el.getAttribute('href'));
     icons.forEach((el) => el.setAttribute('href', '/shawarma-retreat/mark.svg'));
 
@@ -281,7 +281,7 @@ function Pass({ receipt, onReset }: { receipt: Receipt; onReset: () => void }) {
       initial={{ opacity: 0, scale: 0.96, y: 18 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className="sr-pass mx-auto max-w-lg overflow-hidden rounded-[2rem] border border-[#f0ddd2] bg-white shadow-[0_24px_80px_-36px_rgba(255,77,0,0.55)]"
+      className="sr-pass mx-auto max-w-lg overflow-hidden rounded-4xl border border-[#f0ddd2] bg-white shadow-[0_24px_80px_-36px_rgba(255,77,0,0.55)]"
     >
       <div className="relative overflow-hidden bg-[#ff4d00] px-7 py-7 text-white sm:px-8">
         <div className="flex items-center justify-between gap-4">
@@ -620,7 +620,7 @@ export default function ShawarmaRetreat() {
               className="relative"
             >
               <div className="absolute -left-8 top-8 hidden h-28 w-28 rounded-full bg-[#ff4d00]/15 lg:block" />
-              <div className="relative rounded-[2rem] bg-[#ff4d00] p-3 shadow-[0_30px_80px_-36px_rgba(255,77,0,0.7)] sm:p-4">
+              <div className="relative rounded-4xl bg-[#ff4d00] p-3 shadow-[0_30px_80px_-36px_rgba(255,77,0,0.7)] sm:p-4">
                 <div className="rounded-[1.4rem] bg-white px-6 pb-6 pt-7">
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -654,7 +654,7 @@ export default function ShawarmaRetreat() {
                       <p className="text-xs text-[#6b5348]">Per person</p>
                       <p className="retreat-display text-4xl leading-none">{fmt(TICKET_PRICE)}</p>
                     </div>
-                    <p className="max-w-[9rem] text-right text-xs leading-relaxed text-[#6b5348]">
+                    <p className="max-w-36 text-right text-xs leading-relaxed text-[#6b5348]">
                       Paid once. No account needed.
                     </p>
                   </div>
@@ -777,7 +777,7 @@ export default function ShawarmaRetreat() {
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.45, delay: 0.08 }}
                     onSubmit={handlePay}
-                    className="rounded-[2rem] border border-[#f0ddd2] bg-white p-6 shadow-[0_20px_60px_-40px_rgba(26,18,14,0.45)] sm:p-8"
+                    className="rounded-4xl border border-[#f0ddd2] bg-white p-6 shadow-[0_20px_60px_-40px_rgba(26,18,14,0.45)] sm:p-8"
                   >
                     <div className="flex items-end justify-between gap-4">
                       <div>
