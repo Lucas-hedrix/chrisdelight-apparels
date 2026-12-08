@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: 'When and where is it happening?',
-    a: 'Date, time, and venue details are shared on the group by the Director of Socials and the FBAMSSA team.',
+    a: 'Date, time, and venue details are shared on the group by the Director of Socials.',
   },
 ];
 
