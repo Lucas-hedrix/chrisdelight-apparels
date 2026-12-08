@@ -12,8 +12,8 @@ const RECEIPT_KEY = 'shawarma-retreat.receipt';
 
 type Receipt = {
   name: string;
-  email: string;
-  phone: string;
+  email:string;
+  phone:string;
   qty: number;
   total: number;
 };
@@ -21,7 +21,7 @@ type Receipt = {
 const FAQS = [
   {
     q: 'What am I paying for?',
-    a: 'One seat at FBAMSSA’s Shawarma Retreat ’26 with the Minister of Social Affairs. Each ticket is ₦3,500.',
+    a: 'One seat at FBAMSSA’s Shawarma Retreat ’26 with the Minister of Social Affairs. Each ticket is ₦2,500.',
   },
   {
     q: 'Can I buy seats for friends too?',
